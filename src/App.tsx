@@ -51,12 +51,13 @@ function App() {
           <ul className="projects">
             {projects.map(({ name, description, icon: Icon, url }) => (
               <li className="project" key={name}>
-                <a className="project-link" href={url} target="_blank" rel="noopener noreferrer" aria-label={`${name}（新しいタブで開く）`}>
+                <a className="project-link" href={url} target="_blank" rel="noopener noreferrer">
                   <span className="project-icon"><Icon size={24} strokeWidth={1.5} aria-hidden="true" /></span>
                   <div className="project-copy">
                     <h3>{name}</h3>
                     <p>{description}</p>
                   </div>
+                  <span className="sr-only">（新しいタブで開く）</span>
                   <ArrowUpRight className="project-arrow" size={18} strokeWidth={1.5} aria-hidden="true" />
                 </a>
               </li>
