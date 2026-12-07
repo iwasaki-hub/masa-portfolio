@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useSyncExternalStore } from 'react'
 import { ArrowUpRight, Moon, Sun } from 'lucide-react'
 import { projects } from './data/projects'
 import './App.css'
@@ -10,20 +10,29 @@ function initialTheme(): Theme {
   return theme === 'light' || theme === 'dark' ? theme : 'system'
 }
 
+function subscribeTheme(callback: () => void) {
+  window.addEventListener('masa-theme-change', callback)
+  return () => window.removeEventListener('masa-theme-change', callback)
+}
+
+function serverTheme(): Theme {
+  return 'system'
+}
+
 function App() {
-  const [theme, setTheme] = useState<Theme>(initialTheme)
+  const theme = useSyncExternalStore(subscribeTheme, initialTheme, serverTheme)
 
   function toggleTheme() {
     const isDark = theme === 'dark' || (theme === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches)
     const next = isDark ? 'light' : 'dark'
     document.documentElement.dataset.theme = next
-    setTheme(next)
+    window.dispatchEvent(new Event('masa-theme-change'))
     try { localStorage.setItem('masa-theme', next) } catch { /* Storage may be unavailable. */ }
   }
 
   function resetTheme() {
     delete document.documentElement.dataset.theme
-    setTheme('system')
+    window.dispatchEvent(new Event('masa-theme-change'))
     try { localStorage.removeItem('masa-theme') } catch { /* Storage may be unavailable. */ }
   }
 
@@ -68,7 +77,7 @@ function App() {
       <footer className="site-footer">
         <a className="text-link" href="https://github.com/iwasaki-hub">GitHub <ArrowUpRight size={16} strokeWidth={1.5} aria-hidden="true" /></a>
         <button className="reset-theme" onClick={resetTheme} type="button" disabled={theme === 'system'}>OSのテーマ設定に戻す</button>
-        <p className="copyright">© {new Date().getFullYear()} masa.</p>
+        <p className="copyright">© 2026 masa.</p>
       </footer>
     </div>
   )
