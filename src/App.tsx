@@ -1,12 +1,7 @@
 import { useState } from 'react'
-import { ArrowUpRight, Moon, Sun, Utensils, LayoutGrid, Code } from 'lucide-react'
+import { ArrowUpRight, Moon, Sun } from 'lucide-react'
+import { projects } from './data/projects'
 import './App.css'
-
-const projects = [
-  { name: 'DineStory', description: '飲食体験を記録するアプリ', icon: Utensils },
-  { name: 'Link Dashboard', description: 'お気に入りのリンクを一元管理', icon: LayoutGrid },
-  { name: 'Codex Tips', description: 'AI開発の実践ガイド', icon: Code },
-]
 
 type Theme = 'light' | 'dark' | 'system'
 
@@ -54,13 +49,16 @@ function App() {
         <section aria-labelledby="projects-title">
           <h2 id="projects-title" lang="en">Projects</h2>
           <ul className="projects">
-            {projects.map(({ name, description, icon: Icon }) => (
+            {projects.map(({ name, description, icon: Icon, url }) => (
               <li className="project" key={name}>
-                <span className="project-icon"><Icon size={24} strokeWidth={1.5} aria-hidden="true" /></span>
-                <div className="project-copy">
-                  <h3>{name}</h3>
-                  <p>{description}</p>
-                </div>
+                <a className="project-link" href={url} target="_blank" rel="noopener noreferrer" aria-label={`${name}（新しいタブで開く）`}>
+                  <span className="project-icon"><Icon size={24} strokeWidth={1.5} aria-hidden="true" /></span>
+                  <div className="project-copy">
+                    <h3>{name}</h3>
+                    <p>{description}</p>
+                  </div>
+                  <ArrowUpRight className="project-arrow" size={18} strokeWidth={1.5} aria-hidden="true" />
+                </a>
               </li>
             ))}
           </ul>

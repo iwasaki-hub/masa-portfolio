@@ -29,7 +29,10 @@
 .intro p + p { margin-top: 4px; }
 h2 { font-size: 18px; font-weight: 650; margin-bottom: 16px; }
 .projects { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--border); }
-.project { display: flex; align-items: center; gap: 16px; padding-block: 20px; border-bottom: 1px solid var(--border); }
+.project { border-bottom: 1px solid var(--border); }
+.project-link { display: flex; align-items: center; gap: 16px; padding-block: 20px; text-decoration: none; }
+.project-link:hover h3 { text-decoration: underline; text-underline-offset: 4px; }
+.project-arrow { flex-shrink: 0; margin-inline-start: auto; color: var(--muted); }
 .project-icon { display: grid; place-items: center; flex: 0 0 48px; height: 48px; border-radius: var(--radius); background: var(--surface); }
 .project-copy { min-width: 0; overflow-wrap: anywhere; }
 .project h3 { font-size: 16px; font-weight: 600; }
@@ -42,6 +45,6 @@ h2 { font-size: 18px; font-weight: 650; margin-bottom: 16px; }
 .skip-link { position: absolute; top: 8px; left: 8px; padding: 12px; background: var(--background); z-index: 1; transform: translateY(-200%); }
 .skip-link:focus { transform: none; }
 @media (max-width: 400px) {
-  .project { gap: 12px; }
+  .project-link { gap: 12px; }
   .project-icon { flex-basis: 40px; height: 40px; }
 }
